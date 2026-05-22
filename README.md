@@ -9,6 +9,56 @@
 
 - Karena dengan menambahkan `-n kube-system`. Kubernetes hanya fokus ke dalam namespace `kube-system`.
 
+# REFLECTION 2
+
+1. What is the difference between Rolling Update and Recreate deployment strategy?
+
+- Recreate deployment strategy: Kubernetes mematikan semua pod versi lama secara bersamaan dulu. Lalu setelah semua pod mati, baru kubernetes membuat pod versi baru.
+
+- Rolling Update: Kubernetes mengganti Pod secara bertahap (satu per satu atau dalam batch kecil). Ia akan membuat beberapa Pod baru, mematikan beberapa Pod lama, lalu membuat Pod baru lagi, begitu seterusnya sampai semua Pod diperbarui.
+
+2. Try deploying the Spring Petclinic REST using Recreate deployment strategy and document your attempt.
+
+![Recreate Deployment Strategy](image.png)
+
+- Bisa dilihat dari screenshot tersebut, bahwa ke empat pods langsung dimatikan secara langsung, lalu dibuat keempatnya lagi setelah semuanya mati.
+
+3. Prepare different manifest files for executing Recreate deployment strategy.
+
+`deployment-recreate.yaml`
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: spring-petclinic-rest
+  name: spring-petclinic-rest
+  namespace: default
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: spring-petclinic-rest
+  strategy: 
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: spring-petclinic-rest
+    spec:
+      containers:
+      - image: docker.io/springcommunity/spring-petclinic-rest:3.2.1
+        name: spring-petclinic-rest
+```
+
+4. What do you think are the benefits of using Kubernetes manifest files? Recall your experience in deploying the app manually and compare it to your experience when deploying the same app by applying the manifest files (i.e., invoking kubectl apply -f command) to the cluster.
+
+- Kelebihan menggunakan manifest files adalah:
+
+1. Lebih cepat dan mudah direproduksi
+2. Konfigurasi infrastruktur aplikasi tersimpan dalam bentuk file kode (.yaml). Sehingga riwayat perubahan infrastruktur dapat dilacak dengan mudah dan direview. Dan juga mudah untuk di rollback jika terjadi kesalahan konfigurasi.
+3. Pendekatan secara deklaratif. Sebelumnya, kita memberitahu per langkah. Dengan menggunakan manifest, kita hanya mendefinisikan kondisi akhir yang kita inginkan.
+
 
 
 
