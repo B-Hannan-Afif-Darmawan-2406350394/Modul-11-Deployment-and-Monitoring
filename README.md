@@ -8,3 +8,8 @@
 - -n adalah singkatan dari namespace. Namespace dalam kubernetes berfungsi sebagai "ruang kerja" di dalam satu cluster fisik yang sama. Fitur ini digunakan untuk mengelompokkan dan mengisolasi sumber daya. Opsi -n digunakan untuk memberi tahu perintah kubectl agar melakukan pencarian atau menjalankan instruksi hanya di dalam namespace spesifik yang disebutkan setelah opsi tersebut. Dalam contoh ini, namespace = `kube-system`.
 
 - Karena dengan menambahkan `-n kube-system`. Kubernetes hanya fokus ke dalam namespace `kube-system`.
+
+
+
+
+
